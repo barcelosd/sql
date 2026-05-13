@@ -1,0 +1,168 @@
+object TnItemImportacao
+  Delimitador = #0
+  DMClassName = 'TnPatDMPATBEM'
+  EhVariavel = True
+  FormatoData = 'dd/mm/aaaa'
+  IdentificadorRegistro = '01      |'
+  NaoIgnorarLookup = False
+  Separador = '|'
+  SeparadorDecimal = ','
+  SohExportarSeTiverDetalhe = False
+  TamanhoRegistro = 470
+  Indice = 'CODIGOBEM'
+  object TnCursorLayoutField
+    FieldName = 'CODIGOBEM'
+    PosicaoInicio = 2
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 62
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOEMPRESA'
+    PosicaoInicio = 13
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 3
+    Tipo = itIgnorar
+    ValorFixo = '9999'
+  end
+  object TnCursorLayoutField
+    FieldName = 'NUMEROBEM'
+    PosicaoInicio = 18
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 1
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'ADICAO'
+    PosicaoInicio = 29
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 2
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAAQUISICAO'
+    PosicaoInicio = 34
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 3
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'TIPOPATRIMONIO'
+    PosicaoInicio = 44
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 7
+    Tipo = itValorFixo
+    ValorFixo = '1'
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAINCORPORACAO'
+    PosicaoInicio = 44
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 3
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'QUANTIDADE'
+    PosicaoInicio = 54
+    Tamanho = 16
+    Precisao = 0
+    Coluna = 4
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'VALOR'
+    PosicaoInicio = 70
+    Tamanho = 18
+    Precisao = 0
+    Coluna = 5
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOGRUPO'
+    PosicaoInicio = 88
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 11
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'CHAVELCTOFISENT'
+    PosicaoInicio = 99
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 12
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'NUMEROCHAPEIRA'
+    PosicaoInicio = 110
+    Tamanho = 15
+    Precisao = 0
+    Coluna = 6
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAGARANTIA'
+    PosicaoInicio = 125
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 22
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'DESCRISAO'
+    PosicaoInicio = 135
+    Tamanho = 300
+    Precisao = 0
+    Coluna = 7
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'SITUACAO'
+    PosicaoInicio = 435
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 8
+    Tipo = itCampo
+    ValorFixo = '0'
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATASITUACAO'
+    PosicaoInicio = 440
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 9
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'BEMAGLUTINADO'
+    PosicaoInicio = 450
+    Tamanho = 1
+    Precisao = 0
+    Coluna = 18
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAFINALDEPRFISCAL'
+    PosicaoInicio = 451
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 19
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAFINALDEPRSOCIETARIA'
+    PosicaoInicio = 461
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 20
+    Tipo = itIgnorar
+  end
+end

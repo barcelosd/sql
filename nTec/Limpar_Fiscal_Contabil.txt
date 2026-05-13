@@ -1,0 +1,229 @@
+delete from lctoctb;
+delete from lctoctbexcluido;
+delete from planoespecidioma;
+delete from lctoinv;
+delete from patbem;
+delete from efdajustepiscofinsdet;
+delete from implsaldoctb;
+delete from concbancdefcompl;
+delete from ecfconfiguracao;
+update patrimonioobjctb set CODIGOPATRIMONIOOBJCTBORI = null;
+delete from patrimonioobjctb;
+delete from patrimonioobj;
+DELETE FROM SALDOCTBSOCIETARIOMENSAL;
+DELETE FROM SALDOCTBSOCIETARIO;
+DELETE FROM NOTAEXPLICAPERIODO;
+DELETE FROM NOTAEXPLICA;
+delete from TABELACTBPAT;
+delete from bancocontasaldo;
+delete from bancoconta;
+Delete from PLANOESPECPLANOREFER;
+delete from planoespec;
+delete from relacplanopadraorefer;
+delete from PLPADINDICESEQ;
+delete from PLPADINDICE;
+delete from DEFPLANOPADRAO;
+delete from PLPADRECEITASEQ;
+delete from PLPADRECEITA;
+delete from PLANOPADRAOIDIOMA;
+delete from PLPADGRHISTCTB;
+delete from PLANOGRUPOEMPRELACPADRAO;
+delete from planopadrao;
+delete from opcaoecf;
+delete from opcaoefd;
+delete from opcaospedctbdet;
+delete from opcaospedctb;
+delete from PLESPRECEITA;
+delete from PLESPINDICE;
+delete from cfgplanoespec;
+delete from CFGEMPRESACTB;
+delete from efdsaldoretidoinicial;
+delete from efdsaldoretidoestab;
+delete from efddeducoesdiversas;
+delete from totalcontpatronalatividade;
+update outraemppgto set chavelctofisent = null;
+delete from efdf100demaisdoc;
+delete from lctofisentspedc113;
+delete from lctofissaispedc113;
+delete from lctofissai;
+delete from lctofisent;
+delete from totalcfop;
+delete from totalipi;
+delete from totalefdmov;
+delete from totalecf;
+delete from ecfregrafis;
+delete from totallucropresumido;
+delete from totalissqn;
+delete from totalssimplesfederal;
+DELETE FROM TOTALLUCROREALDET;
+DELETE FROM LCTOFISENTRETIDO;
+DELETE FROM EFDESCRITF550PISCOFINS;
+DELETE FROM LUCROPRESCFGGERAPISCOFINS;
+delete from cfop;
+DELETE FROM OPCAOCIAP;
+DELETE FROM LUCROREALAJUSTEPISCOFINS;
+DELETE FROM TOTALLUCROREALCREDSPED;
+DELETE FROM LUCROREALCREDPRESESTOQABERT;
+DELETE FROM TOTALLUCROREALSALDO;
+DELETE FROM TOTALLUCROREALCRED;
+DELETE FROM TOTALLUCROREALPROD;
+DELETE FROM DUPLICATAENT;
+DELETE FROM DUPLICATASAI;
+DELETE FROM TOTALICMSCE;
+DELETE FROM OPCAOICMSCE;
+delete from opcaoicmspr;
+delete from totalefdisentas;
+delete from totalefdajustedetestab;
+delete from totalefdajusteestab;
+delete from totalefdajustedet;
+delete from totalefdajuste;
+delete from efdtabelactbfisopefis;
+delete from ecfregractb;
+delete from cfgimpcte;
+delete from cfgimpnfe;
+delete from totalefdoperacaofis;
+delete from cfgimpspedfis;
+delete from CFGIMPSPEDFIS;
+delete from totalefdisentasestab;
+delete from totalefdestab;
+delete from efdajustepiscofins;
+delete from totaldifalfcp;
+delete from EFDTABELACTBFISOPEFISESTAB;
+delete from OUTRAOPERACAOECF;
+delete from EFDEXCBCPISCOFINS;
+delete from EQUIPAMENTOSAT;
+delete from TOTALICMSSP;
+delete from OUTRAOPERACAOICMSSP;
+delete from OPCAOICMSSP;
+delete from LUCROPRESAJUSTEPISCOFINS;
+delete from TOTALSUBTRIBUT;
+delete from OUTRAOPERACAOSUBTRIBUT;
+delete from lctobem;
+delete from OPCAOISSQN;
+delete from OPCAOIPI;
+delete from TABELACTBFISLCTOCTBconta;
+delete from TABELACTBFISLCTOCTB;
+delete from SUBTRIBUTINSCRESTAD;
+delete from OUTRAOPERACAOFIS;
+delete from gnrestadual;
+delete from totalicmssc;
+delete from opcaoicmssc;
+delete from OUTRAOPERACAOICMSSC;
+delete from totalicmspr;
+delete from OUTRAOPERACAOICMSPR;
+delete from opcaoicmspr;
+delete from OUTRAOPERACAOSSIMPLES;
+delete from TOTALEFDCREDESTAB;
+delete from EFDSALDOCOMPCREDESTAB;
+delete from EFDRECEITAcst;
+delete from CFGIMPSPEDFIS;
+delete from EFDTABELACTBFISESTAB;
+delete from ECFLCTOPARTEA;
+delete from ECFLCTOPARTEBSEMREFLEXO;
+delete from ECFMOVCONTAPARTEB;
+delete from ECFSALDOCONTAPARTEB;
+delete from ECFIDENTCONTAPARTEB;
+delete from CONTPATRONALAJUSTE;
+delete from AIDF;
+delete from TOTALLUCROPRESRETIDO;
+DELETE FROM TOTALICMSOUTROS;
+DELETE FROM OPCAOICMSOUTROS;
+DELETE FROM TOTALICMSMG;
+DELETE FROM OPCAOICMSMG;
+delete from cfgestabfis;
+delete from PROCESREFERENC;
+delete from SPEDFIS0460;
+delete from SPEDFIS0450;
+delete from TABELACTBFISOPEFIS;
+delete from tabelactbfis;
+delete from OPCAOLUCROPRESUMIDO;
+delete from OPCAOSSIMPLESFEDERAL;
+delete from EFDRECEITACSTEMP;
+delete from TOTALEFDCRED;
+delete from EFDSALDOCOMPCRED;
+delete from opcaospedpiscofins;
+delete from totallucroreal;
+delete from opcaolucroreal;
+DELETE FROM EFDTABELACTBFIS;
+DELETE FROM EFDSALDORETIDO;
+DELETE FROM TOTALCONTPATRONALSALDO;
+DELETE FROM TOTALCONTPATRONAL;
+DELETE FROM OPCAOCONTPATRONAL;
+delete from cfgempresafis;
+delete from PATPERIODOCONTABILIZADO;
+DELETE FROM TOTALEFD;
+DELETE FROM PATGRUPO;
+DELETE FROM PATCFGGRUPO;
+DELETE FROM LOCALFISICO;
+DELETE FROM CFGLOCALFISICO;
+delete from cfgempresapat;
+delete from cfgempresactr;
+delete from cfgestabctr;
+delete from creditofederal;
+delete from creditoestadual;
+delete from debitofgts;
+delete from debitogps;
+delete from debitoestadual;
+delete from debitofederal;
+delete from debitofolha;
+delete from usuariogrupousu;
+delete from GRUPOUSUARIODIREITO where CODIGOGRUPOUSUARIO <> 0;
+delete from GRUPOUSUARIO where CODIGOGRUPOUSUARIO <> 0;
+delete from usuariohistorico where CODIGOUSUARIO > 0;
+delete from LEANATIVIDADERESP WHERE CODIGOUSUARIO > 0;
+delete from LEANGRUPOFUNCIONARIOS;
+delete from LEANFLUXORESP ;
+delete from LEANOCORRENCIARESP;
+update historicoempresa set codigousuario = 0;
+delete from EVENTOGRUPODUPLICARDET;
+delete from EVENTOGRUPODUPLICAR;
+delete from USUARIO WHERE CODIGOUSUARIO > 0;
+delete from QUIUPUBLICACAOOCORRENCIA;
+delete from QUIUPUBLICACAOATRIBUTO;
+delete from QUIUPUBLICACAOARQUIVO;
+delete from quiupublicacao;
+update usuario set emailusuario = null, EDOCAUTH = null; delete from produto;
+delete from GRUPOPRODUTO;
+delete from CFGZERAMENTOCTB;
+delete from CFOPIMPOSTOSSIMPLES;
+delete from CFOPREGRA;
+delete from CONCBANCLCTOBANC;
+delete from CONCBANCLCTO ;
+delete from DASNREGRAFIS  ;
+delete from DEFPLANOESPEC  ;
+delete from PATTABELACTB    ;
+delete from PATTABELACTBLCTOCTB;
+delete from PLANOESPECPLANODRE;
+delete from CFGCONCILHISTCOMPL;
+delete from HISTORICOCTB;
+delete from PLANOESPEC;
+delete from SPEDFIS0175;
+delete from SPEDFIS0205;
+delete from TABELASPEDCOMPCREd;
+Delete from cfopimposto;
+delete from CFGNFE;
+delete from SALDOCTBMENSALHIST;
+delete from TABELASPEDCOMPCREDPERCENT;
+
+
+delete from organograma where codigoempresa <> :Empresa
+delete from estab where codigoempresa <> :Empresa
+delete from empresa where codigoempresa <> 9999 <> :Empresa
+
+
+
+DELETE from FUNCPERCALCULO where codigoempresa =50
+DELETE from FUNCCTPS where codigoempresa =50
+DELETE from FUNCSINDICATO where codigoempresa =50
+DELETE from RESCISAO where codigoempresa =50
+DELETE from RECIBOFERIAS where codigoempresa =50
+DELETE from PERIODOAQUIS where codigoempresa =50
+DELETE from DEPENDENTE where codigoempresa =50
+DELETE from AFASTAMENTO where codigoempresa =50
+DELETE from FUNCSALARIO where codigoempresa =50
+DELETE from EVENTOVARIAVEL where codigoempresa =50
+DELETE from EVENTOFIXO where codigoempresa =50
+DELETE from FUNCCAT where codigoempresa =50
+DELETE from FUNCCONTRATO where codigoempresa =50
+DELETE from CFGEMPRESAFPA where codigoempresa =50
+DELETE from CFGESTABFPA where codigoempresa =50

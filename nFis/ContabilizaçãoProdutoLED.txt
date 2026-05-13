@@ -1,0 +1,44 @@
+update lctofissaiproduto set codigoproduto = 2 where codigoempresa  = 258 and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 0
+and chavelctofissai in (select CHAVELCTOFISSAI from LCTOFISSAIVALORISS
+where codigoempresa = 258 and VALOR = '6209100')
+
+update lctofissaiproduto set codigoproduto = 3 where codigoempresa  = 258 and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 0
+and chavelctofissai in (select CHAVELCTOFISSAI from LCTOFISSAIVALORISS
+where codigoempresa = 258 and VALOR = '6202300')
+
+update lctofissaiproduto set codigoproduto = 4 where codigoempresa  = 258 and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 0
+and chavelctofissai in (select CHAVELCTOFISSAI from LCTOFISSAIVALORISS
+where codigoempresa = 258 and VALOR = '6209100')
+
+update lctofissaiproduto set codigoproduto = 5 where codigoempresa  = 258 and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 0
+and chavelctofissai in (select CHAVELCTOFISSAI from LCTOFISSAIVALORISS
+where codigoempresa = 258 and VALOR = '6202300')
+
+update lctofissaiproduto set codigoproduto = 6 where codigoempresa  = 258 and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 0
+and chavelctofissai in (select CHAVELCTOFISSAI from LCTOFISSAIVALORISS
+where codigoempresa = 258 and VALOR = '6209100')
+
+update lctofissaiproduto set codigoproduto = 7 where codigoempresa  = 258 and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 0
+and chavelctofissai in (select CHAVELCTOFISSAI from LCTOFISSAIVALORISS
+where codigoempresa = 258 and VALOR = '6202300')
+
+
+
+
+update LCTOFISSAICFOP set CODIGOTABCTBFIS = 2 where codigoempresa = 258 and chavelctofissai in (select chavelctofissai from lctofissaiproduto where codigoempresa = 258
+and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 2);
+
+update LCTOFISSAICFOP set CODIGOTABCTBFIS = 3 where codigoempresa = 258 and chavelctofissai in (select chavelctofissai from lctofissaiproduto where codigoempresa = 258
+and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 3);
+
+update LCTOFISSAICFOP set CODIGOTABCTBFIS = 4 where codigoempresa = 258 and chavelctofissai in (select chavelctofissai from lctofissaiproduto where codigoempresa = 258
+and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 4);
+
+update LCTOFISSAICFOP set CODIGOTABCTBFIS = 5 where codigoempresa = 258 and chavelctofissai in (select chavelctofissai from lctofissaiproduto where codigoempresa = 258
+and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 5);
+
+update LCTOFISSAICFOP set CODIGOTABCTBFIS = 6 where codigoempresa = 258 and chavelctofissai in (select chavelctofissai from lctofissaiproduto where codigoempresa = 258
+and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 6);
+
+update LCTOFISSAICFOP set CODIGOTABCTBFIS = 7 where codigoempresa = 258 and chavelctofissai in (select chavelctofissai from lctofissaiproduto where codigoempresa = 258
+and datalctofis between '01.04.2017' and '30.04.2017' and codigoproduto = 7);

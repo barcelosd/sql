@@ -1,0 +1,123 @@
+object TnItemImportacao
+  Delimitador = #0
+  DMClassName = 'TnPatDMPATBEMCONTACONTABIL'
+  EhVariavel = True
+  IdentificadorRegistro = '02      |'
+  NaoIgnorarLookup = False
+  Separador = '|'
+  SeparadorDecimal = ','
+  SohExportarSeTiverDetalhe = False
+  TamanhoRegistro = 145
+  Indice = 'CODIGOBEMCONTACONTABIL'
+  object TnCursorLayoutField
+    FieldName = 'CODIGOBEMCONTACONTABIL'
+    PosicaoInicio = 2
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 1
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOORIGEM'
+    PosicaoInicio = 13
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 3
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOEMPRESA'
+    PosicaoInicio = 24
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 4
+    Tipo = itMaster
+    ValorFixo = 'PATBEM.CODIGOEMPRESA'
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOBEM'
+    PosicaoInicio = 29
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 5
+    Tipo = itMaster
+    ValorFixo = 'PatBem.CODIGOBEM'
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOESTAB'
+    PosicaoInicio = 40
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 4
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'CONTACTB'
+    PosicaoInicio = 45
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 2
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOCENTROCUSTO'
+    PosicaoInicio = 56
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 8
+    Tipo = itIgnorar
+    ValorFixo = '2'
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOLOCALFISICO'
+    PosicaoInicio = 67
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 9
+    Tipo = itIgnorar
+    ValorFixo = '2'
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAINICIAL'
+    PosicaoInicio = 78
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 5
+    Tipo = itMaster
+    ValorFixo = 'PatBem.DATAAQUISICAO'
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAFINAL'
+    PosicaoInicio = 88
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 11
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'QUANTIDADE'
+    PosicaoInicio = 98
+    Tamanho = 16
+    Precisao = 0
+    Coluna = 12
+    Tipo = itMaster
+    ValorFixo = 'PATBEM.QUANTIDADE'
+  end
+  object TnCursorLayoutField
+    FieldName = 'VALOR'
+    PosicaoInicio = 114
+    Tamanho = 16
+    Precisao = 0
+    Coluna = 5
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'VALORSOCIETARIO'
+    PosicaoInicio = 130
+    Tamanho = 16
+    Precisao = 2
+    Coluna = 14
+    Tipo = itMaster
+    ValorFixo = 'PATBEM.VALOR'
+  end
+end

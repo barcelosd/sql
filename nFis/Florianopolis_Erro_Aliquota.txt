@@ -1,0 +1,8 @@
+ update LCTOFISSAIproduto set ALIQISS = 2.5 where CODIGOEMPRESA = 28  and datalctofis between '01.08.2018'
+ and '31.08.2018' and ALIQISS = 3
+ update LCTOFISSAIPRODUTO set VALORISS = (BASECALCULOISS*(0.025)) where CODIGOEMPRESA = 28  and datalctofis between '01.08.2018'
+ and '31.08.2018' and ALIQISS = 2.5  
+update LCTOFISSAICFOP set VALORIMPOSTO = (BASECALCULOIMPOSTO*(0.025)) where CODIGOEMPRESA = 28  and datalctofis between '01.08.2018'
+ and '31.08.2018' and ALIQIMPOSTO = 2.5 
+update LCTOFISSAICFOP set ALIQIMPOSTO = 2.5 where CODIGOEMPRESA = 28  and datalctofis between '01.08.2018'
+ and '31.08.2018' and ALIQIMPOSTO = 3 

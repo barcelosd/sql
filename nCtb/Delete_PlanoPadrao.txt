@@ -1,0 +1,10 @@
+delete from PLPADINDICESEQ where codigopadrao =11;
+delete from DEFPLANOPADRAO where codigopadrao =11;  
+delete from PLPADREGRAAUDCTBSEQ where codigopadrao =11;
+delete from PLPADGRHISTCTB where codigopadrao =11;
+delete from PLPADRECEITASEQ  where codigopadrao =11;
+delete from planopadrao where codigopadrao =11;
+delete from PLPADRECEITA where codigopadrao =11;
+delete from PLPADINDICE where codigopadrao =11;
+delete from PLPADREGRAAUDCTB where codigopadrao =11;
+delete from cfgplanopadrao where codigopadrao =11;

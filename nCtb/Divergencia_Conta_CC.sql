@@ -1,0 +1,86 @@
+select
+lc.CHAVELCTOCTB,
+lc.CONTACTBDEB,
+lc.CONTACTBCRED,
+lg.CONTACTB
+
+from
+lctoctb lc
+left join
+lctoger lg
+on
+lc.CODIGOEMPRESA = lg.CODIGOEMPRESA
+and
+lc.CHAVELCTOCTB = lg.CHAVELCTOCTB
+and
+lg.NATURLCTOCTB = 1
+where LC.CODIGOEMPRESA = 915 AND LC.DATALCTOCTB BETWEEN '01.01.2021' and '31.12.2021'
+and
+lc.CONTACTBDEB <> lg.CONTACTB
+
+select
+lc.CHAVELCTOCTB,
+lc.CONTACTBDEB,
+lc.CONTACTBCRED,
+lg.CONTACTB
+
+from
+lctoctb lc
+left join
+lctoger lg
+on
+lc.CODIGOEMPRESA = lg.CODIGOEMPRESA
+and
+lc.CHAVELCTOCTB = lg.CHAVELCTOCTB
+and
+lg.NATURLCTOCTB = -1
+where LC.CODIGOEMPRESA = 915 AND LC.DATALCTOCTB BETWEEN '01.01.2021' and '31.12.2021'
+and
+lc.CONTACTBCRED <> lg.CONTACTB
+
+
+
+update lctoger lg set lg.contactb = (select lc.CONTACTBDEB from lctoctb lc where lc.CODIGOEMPRESA = lg.CODIGOEMPRESA and lc.CHAVELCTOCTB = lg.CHAVELCTOCTB)
+
+where 
+lg.CODIGOEMPRESA = 915 
+and
+lg.CHAVELCTOCTB in (
+select
+lc.CHAVELCTOCTB
+from
+lctoctb lc
+left join
+lctoger lg
+on
+lc.CODIGOEMPRESA = lg.CODIGOEMPRESA
+and
+lc.CHAVELCTOCTB = lg.CHAVELCTOCTB
+and
+lg.NATURLCTOCTB = 1
+where LC.CODIGOEMPRESA = 915 AND LC.DATALCTOCTB BETWEEN '01.01.2021' and '31.12.2021'
+and
+lc.CONTACTBDEB <> lg.CONTACTB) and lg.NATURLCTOCTB =1;
+
+
+update lctoger lg set lg.contactb = (select lc.CONTACTBCRED from lctoctb lc where lc.CODIGOEMPRESA = lg.CODIGOEMPRESA and lc.CHAVELCTOCTB = lg.CHAVELCTOCTB)
+
+where 
+lg.CODIGOEMPRESA = 915 
+and
+lg.CHAVELCTOCTB in (
+select
+lc.CHAVELCTOCTB
+from
+lctoctb lc
+left join
+lctoger lg
+on
+lc.CODIGOEMPRESA = lg.CODIGOEMPRESA
+and
+lc.CHAVELCTOCTB = lg.CHAVELCTOCTB
+and
+lg.NATURLCTOCTB = -1
+where LC.CODIGOEMPRESA = 915 AND LC.DATALCTOCTB BETWEEN '01.01.2021' and '31.12.2021'
+and
+lc.CONTACTBCRED <> lg.CONTACTB) and lg.NATURLCTOCTB =-1;

@@ -1,0 +1,91 @@
+insert into LCTOFISSAIPRODUTO     (  CODIGOEMPRESA                         
+     , CHAVELCTOFISSAI                              
+     , SEQ                                          
+     , CODIGOESTAB                                  
+     , DATALCTOFIS                                  
+     , CODIGOPRODUTO                                
+     , CODIGOCFOP                                   
+     , CODIGOSITUACAOTRIBUT                         
+     , UNIDADEMEDIDA                                
+     , QUANTIDADE                                   
+     , VALORUNITARIO                                
+     , VALORTOTAL                                   
+     , BASECALCULOICMS                              
+     , ALIQICMS                                     
+     , VALORICMS                                    
+     , ISENTASICMS                                  
+     , OUTRASICMS                                   
+     , BASECALCULOIPI                               
+     , ALIQIPI                                      
+     , VALORIPI                                     
+     , ISENTASIPI                                   
+     , OUTRASIPI                                    
+     , CSTISS
+     , BASECALCULOISS                               
+     , ALIQISS                                      
+     , VALORISS                                     
+     , ISENTASISS                                   
+     , OUTRASISS                                    
+     , BASECALCULOSUBTRIBUT                         
+     , ALIQSUBTRIBUT                                
+     , VALORSUBTRIBUT                               
+     , VALORDESCONTO                                
+     , VALORDESPESA                                 
+     , TIPOESTOQUE                                  
+     , CSTIPI                                    
+     , QTDESELOIPI                                  
+     , VLRFRETE                                 
+     , VLRSEGURO                                
+     , ABATNAOTRIB                                
+     , OUTRASSUBTRIB                                     
+     , ISENTASSUBTRIB                                  
+     , INDMOV )                                        
+select L.CODIGOEMPRESA                                                                       
+,L.CHAVELCTOFISSAI                
+,1 SEQ                            
+,L.CODIGOESTAB                    
+,L.DATALCTOFIS                    
+,:Produto                         
+,LC.CODIGOCFOP                    
+,0 CSTICMS                         
+,'UN' UNIDMEDIDA                  
+,1 QTDE                           
+,LC.VALORCONTABILIMPOSTO UNIT     
+,LC.VALORCONTABILIMPOSTO TOTAL     
+,0 BASE       
+,0 ALIQICMS          
+,0 VALORICMS        
+,0 ISENTASICMS    
+,0 OUTRASICMS      
+,0 BASEIPI         
+,0 ALIQIPI                        
+,L.VALORIPI                       
+,L.ISENTASIPI                     
+,L.OUTRASIPI                      
+,010 CSTISS
+,0 BASECALCULOISS                 
+,0 ALIQISS                        
+,0 VALORISS                       
+,0 ISENTASISS                     
+,LC.OUTRASIMPOSTO OUTRASISS                      
+,0 BASECALCULOSUBTRIBUT           
+,0 ALIQSUBTRIBUT                  
+,0 VALORSUBTRIBUT                 
+,coalesce(L.VLRDESC,0)
+,coalesce(L.VLROUTRDESP,0)
+,1 TIPOESTOQUE                    
+,0 CSTIPI                          
+,0 QTDESELOIPI                    
+,coalesce(L.VLRFRETE,0)                       
+,coalesce(L.VLRSEGURO,0)                      
+,coalesce(L.VLRABATNTRIB,0)                   
+,0 OUTRASSUBTRIB                  
+,0 ISENTASSUBTRIB                 
+,'0' INDMOV                       
+from LCTOFISSAI L                       
+join LCTOFISSAICFOP LC                  
+on L.CODIGOEMPRESA=LC.CODIGOEMPRESA     
+and L.CHAVELCTOFISSAI=LC.CHAVELCTOFISSAI
+where L.CODIGOEMPRESA=:Empresa          
+and LC.CODIGOCFOP IN (9201,9201004,9202,9203)
+and lc.datalctofis between '01.04.2021' and '30.04.2021'

@@ -1,0 +1,3 @@
+update lctofissaicfop set codigocfop = 9201002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select CHAVELCTOFISSAI from LCTOFISSAIVALORISS where CODIGOCAMPO = 2028 and VALOR = 4));

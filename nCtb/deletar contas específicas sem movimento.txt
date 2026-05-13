@@ -1,0 +1,5 @@
+delete from planoespec where codigoempresa= :Empresas and planoespec.TIPOCONTA = 2 and 
+contactb not in (
+select distinct contactbdeb from lctoctb where codigoempresa = :Empresas and contactbdeb > 0
+union all 
+select distinct contactbcred from lctoctb where codigoempresa = :Empresas and contactbcred  > 0)

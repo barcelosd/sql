@@ -1,0 +1,64 @@
+select a.CODIGOEMPRESA, a.CHAVELCTOFISSAI, a.VALORCONTABIL, a.NUMERONF, sum(b.VALORPARCELA) as SOMAPARCELA, (a.VALORCONTABIL-sum(b.VALORPARCELA)) as DIFERENCA
+from LCTOFISSAI a
+join DUPLICATASAI d 
+on a.CHAVELCTOFISSAI = d.CHAVELCTOFISSAI
+and a.codigoempresa = d.codigoempresa
+and a.codigoestab = d.codigoestab
+join DUPLICATASAIPARCELA b
+on d.CHAVEDUPLICATASAI = b.CHAVEDUPLICATASAI
+and d.codigoempresa = b.codigoempresa
+where a.CODIGOEMPRESA = 841 
+and d.chaveduplicatasai in (select chaveduplicatasai from DUPLICATASAIPGTO where DATAPGTO between :DATAINICIAL and :DATAFINAL and codigoempresa = 841)
+GROUP BY a.CODIGOEMPRESA, a.CHAVELCTOFISSAI, a.VALORCONTABIL, a.NUMERONF, d.CHAVEDUPLICATASAI
+
+POR CFOP
+
+select a.CODIGOEMPRESA, a.CHAVELCTOFISSAI, a.VALORCONTABIL, a.NUMERONF, sum(b.VALORPARCELA) as SOMAPARCELA, (a.VALORCONTABIL-sum(b.VALORPARCELA)) as DIFERENCA
+from LCTOFISSAI a
+join DUPLICATASAI d 
+on a.CHAVELCTOFISSAI = d.CHAVELCTOFISSAI
+and a.codigoempresa = d.codigoempresa
+and a.codigoestab = d.codigoestab
+join DUPLICATASAIPARCELA b
+on d.CHAVEDUPLICATASAI = b.CHAVEDUPLICATASAI
+and d.codigoempresa = b.codigoempresa
+join LCTOFISSAICFOP g
+on a.CODIGOEMPRESA = g.CODIGOEMPRESA
+and a.CHAVELCTOFISSAI = g.CHAVELCTOFISSAI
+where a.CODIGOEMPRESA = 841 
+and d.chaveduplicatasai in (select chaveduplicatasai from DUPLICATASAIPGTO where DATAPGTO between :DATAINICIAL and :DATAFINAL and codigoempresa = 841)
+and g.CODIGOCFOP = :CFOP
+GROUP BY a.CODIGOEMPRESA, a.CHAVELCTOFISSAI, a.VALORCONTABIL, a.NUMERONF, d.CHAVEDUPLICATASAI
+
+
+BASE PIS E COFINS
+
+select a.CODIGOEMPRESA, a.CHAVELCTOFISSAI, sum(c.BASECALCULOPISCOFINS), a.NUMERONF, sum(b.VALORBRUTO) as SOMAPARCELA, (c.BASECALCULOPISCOFINS-sum(b.VALORBRUTO)) as DIFERECA
+from LCTOFISSAI a
+join DUPLICATASAI d 
+on a.CHAVELCTOFISSAI = d.CHAVELCTOFISSAI
+and a.codigoempresa = d.codigoempresa
+and a.codigoestab = d.codigoestab
+join DUPLICATASAIPARCELA b
+on d.CHAVEDUPLICATASAI = b.CHAVEDUPLICATASAI
+and d.codigoempresa = b.codigoempresa
+join LCTOFISSAIPISCOFINS c
+on a.CODIGOEMPRESA = c.CODIGOEMPRESA
+and a.CHAVELCTOFISSAI = d.CHAVELCTOFISSAI
+and a.CHAVELCTOFISSAI = c.CHAVELCTOFISSAI
+where a.CODIGOEMPRESA = 168 
+and d.chaveduplicatasai in (select chaveduplicatasai from DUPLICATASAIPGTO where DATAPGTO between :DATAINICIAL and :DATAFINAL and codigoempresa = 168)
+GROUP BY a.CODIGOEMPRESA, a.CHAVELCTOFISSAI, c.BASECALCULOPISCOFINS, a.NUMERONF, d.CHAVEDUPLICATASAI
+
+select
+
+a.CHAVELCTOFISSAI,
+a.datalctofis,
+a.valortotal,
+b.RECEITAPISCOFINS,
+b.BASECALCULOPISCOFINS
+from lctofissaiproduto a left join lctofissaipiscofins b on 
+(a.codigoempresa = b.codigoempresa and a.chavelctofissai=b.chavelctofissai and a.seq=b.seq) left join
+DUPLICATASAI c on (a.codigoempresa=c.codigoempresa and a.chavelctofissai=c.CHAVELCTOFISSAI) left join DUPLICATASAIPGTO d
+on (C.CODIGOEMPRESA=d.CODIGOEMPRESA and c.CHAVEDUPLICATASAI=d.CHAVEDUPLICATASAI)
+where a.codigoempresa = 538 and d.DATAPGTO between '01.09.2017' and '30.09.2017'   

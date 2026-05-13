@@ -1,0 +1,14 @@
+update  OUTORGADO set grupos = '1;2;3;4;5;6;7;9' where CODIGOCERTIFICADOOUTORGA = 2
+
+
+insert into OUTORGADO
+     (  CODIGOCERTIFICADOOUTORGA
+     , CODIGOEMPRESA
+     , INICIOVIGENCIA
+     , FINALVIGENCIA
+     , GRUPOS )
+select  a.CODIGOCERTIFICADOOUTORGA, b.CODIGOEMPRESA, a.INICIOVIGENCIA, a.FINALVIGENCIA, a.GRUPOS from OUTORGADO a
+join
+empresa b
+on b.codigoempresa < 9000 and b.CODIGOEMPRESA not in (select codigoempresa from OUTORGADO where CODIGOCERTIFICADOOUTORGA = 12)
+where a.codigoempresa = 406 and a.CODIGOCERTIFICADOOUTORGA = 12

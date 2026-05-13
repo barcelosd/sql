@@ -1,0 +1,12 @@
+Diferença do lançamento contábil e detalhamento de itens.
+
+
+select 
+a.CHAVELCTOFISSAI,
+a.valorcontabilimposto as total,
+(sum(b.valortotal)-sum(b.VALORDESCONTO)) as resultado
+from LCTOFISSAICFOP a left join LCTOFISSAIPRODUTO b on 
+(a.codigoempresa=b.codigoempresa and a.codigoestab=b.codigoestab and a.chavelctofissai=b.chavelctofissai
+ and a.codigocfop=b.codigocfop and a.ALIQIMPOSTO=b.ALIQICMS)
+ where a.codigoempresa = 9999 and a.codigocfop = 5353 and a.datalctofis between '01.01.2018' and '31.01.2018'   and 'total' <> 'resultado'
+ group by a.chavelctofissai, a.valorcontabilimposto

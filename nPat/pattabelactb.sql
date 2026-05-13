@@ -1,0 +1,15 @@
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1053, 'Edifícios');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1075, 'Aparelhos Telefônicos');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1076, 'Benfeitorias em Imóveis de Terceiros');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1077, 'Biblioteca');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1079, 'Equipamentos de Medição');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1080, 'Equipamentos para Processamento de Dados');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1081, 'Ferramentas');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1082, 'Instalações');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1083, 'Maquinas, Aparelhos e Equipamentos');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1085, 'Material para Stands');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1086, 'Moldes e Matrizes');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1087, 'Móveis e Utensílios');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1089, 'Veículos');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1090, 'Embarcações');
+insert into PATTABELACTB (CODIGOEMPRESA, CONTACTB, DESCRISAO) values (9998, 1091, 'Aeronaves');

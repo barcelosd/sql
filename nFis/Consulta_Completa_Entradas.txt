@@ -1,0 +1,40 @@
+select
+a.INSCRFEDERAL as "CNPJ/CPF/CEI",
+b.NUMERONF as "Número",
+b.CHAVELCTOFISENT as "Número Lançamento",
+b.ESPECIENF as "Espécie",
+b.SERIENF as "Série",
+b.DATAEMISSAO as "Data Emissão",
+b.DATALCTOFIS  as "Data Entrada",
+b.NOMEPESSOA as "Razão Social",
+c.CODIGOCFOP as "Natureza",
+d.CODIGONCM as "Classificação Fiscal",
+c.CODIGOPRODUTO as "Produto",
+d.REFERENPRODUTO as "FOLHA",
+d.DESCRPRODUTO as "Descrição",
+c.VALORTOTAL as "Valor Total",
+c.VALORDESCONTO as "Valor Desconto",
+c.VALORDESPESA as "Valor Despesa Acessória",
+c.VLRFRETE as "Valor Frete",
+c.VLRSEGURO as "Valor Seguro",
+e.RECEITAPISCOFINS as "Receita",
+e.BASECALCULOPISCOFINS as "Base Cálculo",
+e.QUANTIDADE as "Quantidade",
+e.CDSITUATRIBUTPIS as "Cód. Situação tributária PIS",
+e.ALIQPIS as "Alíquota PIS",
+e.VALORPIS as "Valor PIS",
+e.CDSITUATRIBUTCOFINS as "Cód. Situação tributária COFINS",
+e.ALIQCOFINS as "Alíquota COFINS",
+e.VALORCOFINS as "Valor COFINS",
+e.TIPOCREDITO as "Tipo Crédito"
+from pessoa a left join LCTOFISENT b on 
+(a.codigopessoa=b.codigopessoa)
+left join lctofisentproduto c on
+(b.codigoempresa=c.codigoempresa and b.codigoestab=c.codigoestab
+and b.chavelctofisent=c.chavelctofisent)
+left join produto d on
+(b.codigoempresa=d.codigoempresa and c.codigoproduto=d.codigoproduto)
+left join lctofisentpiscofins e
+(b.codigoempresa=e.codigoempresa and b.codigoestab=e.codigoestab and
+b.chavelctofisent=e.chavelctofisent and c.codigoproduto=e.codigoproduto)
+where b.codigoempresa = 9999   

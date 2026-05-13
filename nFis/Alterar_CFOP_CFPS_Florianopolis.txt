@@ -1,0 +1,19 @@
+update lctofissaicfop set codigocfop = 9201002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select codigopessoa from pessoa where siglaestado = 'SC' and codigomunic = 88));
+update lctofissaicfop set codigocfop = 9202002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select codigopessoa from pessoa where siglaestado = 'SC' and codigomunic <> 88));
+update lctofissaicfop set codigocfop = 9203002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select codigopessoa from pessoa where siglaestado <> 'SC'));
+
+update lctofissaiproduto set codigocfop = 9201002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select codigopessoa from pessoa where siglaestado = 'SC' and codigomunic = 88));
+update lctofissaiproduto set codigocfop = 9202002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select codigopessoa from pessoa where siglaestado = 'SC' and codigomunic <> 88));
+update lctofissaiproduto set codigocfop = 9203002 where codigoempresa = 200 and chavelctofissai in 
+(select chavelctofissai from lctofissai where codigoempresa = 200 and datalctofis between '01.12.2018' and '31.12.2018' and codigopessoa in
+(select codigopessoa from pessoa where siglaestado <> 'SC'));

@@ -1,0 +1,1 @@
+nsert into MODELODOCUMENTOSPED (CODIGOMODELO, DESCRICAO) values ('2C', 'Cupom Fiscal PDV')

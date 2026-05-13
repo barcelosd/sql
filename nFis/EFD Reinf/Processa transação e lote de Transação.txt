@@ -1,0 +1,9 @@
+/*. obervação:
+Antes de executar o comando 
+Clicar na opção Iniciar uma nova transação a cada Conexão
+deixar como sim as opções Executar Multiplos e Processar Parametros
+Após executar o comando encerre a transação clicando no botão
+Executar comando Commit na transação aberta Read Only.*/
+
+update esocialtransacao set STATUS = 8, RECIBO = :RECIBO where CODIGOEMPRESA = :Empresa and ESCRITURACAO = 2 and CODIGOESOCIALTRANSACAO = :Transacao_Rejeitada;
+update esocialtransacao set STATUS = 8, RECIBO = :RECIBO where CODIGOEMPRESA = :Empresa and ESCRITURACAO = 2 and CODIGOESOCIALTRANSACAO in (select CODIGOESOCIALTRANSACAOLOTE from esocialtransacao where CODIGOEMPRESA = :Empresa and ESCRITURACAO = 2 and CODIGOESOCIALTRANSACAO = :Transacao_Rejeitada);

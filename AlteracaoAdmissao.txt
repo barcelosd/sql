@@ -1,0 +1,171 @@
+insert into FUNCCARGO
+     (  CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , DATAINICIAL
+     , CODIGOCARGO
+     , CODIGOFUNCAO
+     , MOTIVOALTERACAO
+     , CODIGOMOTIVO
+     , TIPOALTERACAOESOCIAL )
+select CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , '01.04.1994' as DATAINICIAL
+     , CODIGOCARGO
+     , CODIGOFUNCAO
+     , MOTIVOALTERACAO
+     , CODIGOMOTIVO
+     , TIPOALTERACAOESOCIAL
+  from FUNCCARGO
+ where CODIGOEMPRESA = 200 and CODIGOFUNCCONTR  = 10 and DATAINICIAL = 
+ (select dataadm from funccontrato  where codigoempresa=200 and codigofunccontr= 10);
+
+insert into FUNCSALARIO
+     (  CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , DATAINICIAL
+     , CODIGOESTRUTSAL
+     , CODIGOTABSAL
+     , CODIGOMOTIVO
+     , TIPOSALARIO
+     , VALORSAL
+     , COMPLSAL
+     , ANTECSAL
+     , PERCAUMENTO
+     , SALCARNE
+     , DESCRSAL
+     , TIPOALTERACAOESOCIAL )
+select  CODIGOEMPRESA, CODIGOFUNCCONTR, '01.04.1994' as DATAINICIAL, CODIGOESTRUTSAL,
+CODIGOTABSAL, CODIGOMOTIVO, TIPOSALARIO, VALORSAL, COMPLSAL, ANTECSAL,
+PERCAUMENTO, SALCARNE, DESCRSAL, TIPOALTERACAOESOCIAL from FUNCSALARIO
+ where CODIGOEMPRESA = 200 and CODIGOFUNCCONTR  = 10 and DATAINICIAL = 
+ (select dataadm from funccontrato  where codigoempresa=200 and
+codigofunccontr= 10);
+
+insert into FUNCESCALA
+     (  CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , DATAINICIAL
+     , CODIGOESCALA
+     , CODIGOMOTIVO
+     , REGIMEJOR
+     , TIPOJORNADA
+     , DESCRTIPOJORNADA
+     , TIPOADM
+     , TEMPOPARCIAL
+     , TIPOALTERACAOESOCIAL )
+select  CODIGOEMPRESA, CODIGOFUNCCONTR, '01.04.1994' as DATAINICIAL, CODIGOESCALA,
+CODIGOMOTIVO, REGIMEJOR, TIPOJORNADA, DESCRTIPOJORNADA, TIPOADM,
+TEMPOPARCIAL, TIPOALTERACAOESOCIAL from FUNCESCALA
+ where CODIGOEMPRESA = 200 and CODIGOFUNCCONTR  = 10 and DATAINICIAL = 
+ (select dataadm from funccontrato  where codigoempresa=200 and
+codigofunccontr= 10);
+
+insert into FUNCSINDICATO
+     (  CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , DATAINICIAL
+     , SINDICALIZADO
+     , MESTAXAASSISTENCIAL
+     , CODIGOSIND
+     , DESCMENSSIND
+     , DESCCUSTCONFED
+     , DESCTAXAASSIST
+     , DESCONTAREVSAL
+     , DESCCONTRIBSIND
+     , DESCANOADMISSAO
+     , MESCONTRIBSIND
+     , TIPOALTERACAOESOCIAL ) 
+select  CODIGOEMPRESA, CODIGOFUNCCONTR, '01.04.1994' as DATAINICIAL, SINDICALIZADO,
+MESTAXAASSISTENCIAL, CODIGOSIND, DESCMENSSIND, DESCCUSTCONFED,
+DESCTAXAASSIST, DESCONTAREVSAL, DESCCONTRIBSIND, DESCANOADMISSAO,
+MESCONTRIBSIND, TIPOALTERACAOESOCIAL from FUNCSINDICATO
+where CODIGOEMPRESA = 200 and CODIGOFUNCCONTR  = 10 and DATAINICIAL = 
+ (select dataadm from funccontrato  where codigoempresa=200 and
+codigofunccontr= 10);
+
+insert into FUNCLOCAL
+     (  CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , DATATRANSF
+     , CODIGOESTAB
+     , CLASSIFORGAN
+     , LIVROREG
+     , FOLHALIVROREG
+     , FICHAREG
+     , DATAHORACADAST
+     , CODIGOMOTIVO
+     , TIPOADMRAIS
+     , TIPOADMCAGED
+     , TIPOAFASTSEFIP
+     , TIPOAFASTRAIS
+     , TIPOAFASTCAGED
+     , TIPOADM
+     , TIPOTRANSF
+     , INDICATADM
+     , TIPOALTERACAOESOCIAL )
+select  CODIGOEMPRESA, CODIGOFUNCCONTR, '01.04.1994' as DATATRANSF, CODIGOESTAB,
+CLASSIFORGAN, LIVROREG, FOLHALIVROREG, FICHAREG, DATAHORACADAST,
+CODIGOMOTIVO, TIPOADMRAIS, TIPOADMCAGED, TIPOAFASTSEFIP, TIPOAFASTRAIS,
+TIPOAFASTCAGED, TIPOADM, TIPOTRANSF, INDICATADM, TIPOALTERACAOESOCIAL from
+FUNCLOCAL
+where CODIGOEMPRESA = 200 and CODIGOFUNCCONTR  = 10 and DATATRANSF = 
+ (select dataadm from funccontrato  where codigoempresa=200 and
+codigofunccontr= 10);
+
+insert into FUNCLOCALCTB
+     (  CODIGOEMPRESA
+     , CODIGOFUNCCONTR
+     , DATAOPCAO
+     , CODIGOLOCALCTB
+     , LOCALCTBRATEIO )
+select  CODIGOEMPRESA, CODIGOFUNCCONTR, '01.04.1994' as DATAOPCAO, CODIGOLOCALCTB,
+LOCALCTBRATEIO from FUNCLOCALCTB
+ where CODIGOEMPRESA = 200 and CODIGOFUNCCONTR  = 10 and DATAOPCAO = 
+ (select min(DATAOPCAO) from FUNCLOCALCTB  where codigoempresa=200 and
+codigofunccontr= 10);
+
+
+update funcpercalculo set 
+datacargo='01.04.1994'
+ where codigoempresa=200 and codigofunccontr= 10 and datacargo = 
+(select dataadm from funccontrato where  codigoempresa=200 and codigofunccontr= 10);
+
+update funcpercalculo set 
+datasalario='01.04.1994'
+ where codigoempresa=200 and codigofunccontr= 10 and datasalario = 
+(select dataadm from funccontrato where  codigoempresa=200 and codigofunccontr= 10);
+
+update funcpercalculo set 
+dataescala='01.04.1994'
+ where codigoempresa=200 and codigofunccontr= 10 and dataescala = 
+(select dataadm from funccontrato where  codigoempresa=200 and codigofunccontr= 10);
+
+update funcpercalculo set 
+datafuncsindicato='01.04.1994'
+ where codigoempresa=200 and codigofunccontr= 10 and datafuncsindicato = 
+(select dataadm from funccontrato where  codigoempresa=200 and codigofunccontr= 10);
+
+update funcpercalculo set 
+datalocal='01.04.1994'
+ where codigoempresa=200 and codigofunccontr= 10 and datalocal = 
+(select dataadm from funccontrato where codigoempresa=200 and codigofunccontr= 10);     
+
+
+delete from funccargo where codigoempresa = 200 and codigofunccontr = 10 
+and DATAINICIAL =  (select dataadm from funccontrato  where codigoempresa=200 and codigofunccontr= 10);
+
+delete from funcsalario where codigoempresa = 200 and codigofunccontr = 10 
+and DATAINICIAL =  (select dataadm from funccontrato  where codigoempresa=200 and codigofunccontr= 10);
+
+delete from funcescala where codigoempresa = 200 and codigofunccontr = 10 
+and DATAINICIAL =  (select dataadm from funccontrato  where codigoempresa=200 and codigofunccontr= 10);
+
+delete from funcsindicato where codigoempresa = 200 and codigofunccontr = 10 
+and DATAINICIAL =  (select dataadm from funccontrato  where codigoempresa=200 and codigofunccontr= 10);
+
+delete from funclocal where codigoempresa = 200 and codigofunccontr = 10 
+and DATATRANSF =  (select dataadm from funccontrato  where codigoempresa=200 and codigofunccontr= 10);
+
+update FUNCCONTRATO SET DATAADM= '01.04.1994' 
+where CODIGOEMPRESA = 200
+AND CODIGOFUNCCONTR = 10; 

@@ -1,0 +1,143 @@
+object TnItemImportacao
+  Delimitador = #0
+  DMClassName = 'TnPatDMPATCFGBEM'
+  EhVariavel = True
+  IdentificadorRegistro = '03      |'
+  NaoIgnorarLookup = False
+  Separador = '|'
+  SeparadorDecimal = ','
+  SohExportarSeTiverDetalhe = False
+  TamanhoRegistro = 182
+  Indice = 'CODIGOCFGBEM;CODIGOEMPRESA;CODIGOBEM;TIPODEPRECIACAO'
+  object TnCursorLayoutField
+    FieldName = 'CODIGOCFGBEM'
+    PosicaoInicio = 2
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 2
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOEMPRESA'
+    PosicaoInicio = 13
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 3
+    Tipo = itMaster
+    ValorFixo = 'PATBEM.CODIGOEMPRESA'
+  end
+  object TnCursorLayoutField
+    FieldName = 'CODIGOBEM'
+    PosicaoInicio = 18
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 4
+    Tipo = itMaster
+    ValorFixo = 'PatBemContaContabil.CODIGOBEM'
+  end
+  object TnCursorLayoutField
+    FieldName = 'TIPODEPRECIACAO'
+    PosicaoInicio = 29
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 2
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'TIPOCONFIGURACAO'
+    PosicaoInicio = 34
+    Tamanho = 5
+    Precisao = 0
+    Coluna = 6
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAINICIAL'
+    PosicaoInicio = 39
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 3
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'DATAFINAL'
+    PosicaoInicio = 49
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 8
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'VALORSOCIETARIO'
+    PosicaoInicio = 59
+    Tamanho = 18
+    Precisao = 2
+    Coluna = 9
+    Tipo = itMaster
+    ValorFixo = 'PATBEM.VALOR'
+  end
+  object TnCursorLayoutField
+    FieldName = 'VALORRESIDUAL'
+    PosicaoInicio = 77
+    Tamanho = 18
+    Precisao = 2
+    Coluna = 10
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'PERCENTUALENCARGO'
+    PosicaoInicio = 95
+    Tamanho = 7
+    Precisao = 0
+    Coluna = 4
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'VIDAUTIL'
+    PosicaoInicio = 102
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 12
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'UNIDADEMEDIDA'
+    PosicaoInicio = 112
+    Tamanho = 10
+    Precisao = 0
+    Coluna = 13
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'PRODUCAOMENSALUNIDADES'
+    PosicaoInicio = 122
+    Tamanho = 16
+    Precisao = 2
+    Coluna = 14
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'PRODUCAOTOTALUNIDADES'
+    PosicaoInicio = 138
+    Tamanho = 16
+    Precisao = 2
+    Coluna = 15
+    Tipo = itIgnorar
+  end
+  object TnCursorLayoutField
+    FieldName = 'ENCARGOACUMULADO'
+    PosicaoInicio = 154
+    Tamanho = 18
+    Precisao = 0
+    Coluna = 5
+    Tipo = itCampo
+  end
+  object TnCursorLayoutField
+    FieldName = 'CONTACTBENCARGO'
+    PosicaoInicio = 172
+    Tamanho = 11
+    Precisao = 0
+    Coluna = 7
+    Tipo = itCampo
+  end
+end

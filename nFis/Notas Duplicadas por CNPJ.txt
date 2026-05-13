@@ -1,0 +1,10 @@
+select b.INSCRFEDERAL, a.NUMERONF, a.ESPECIENF
+from LCTOFISENT a
+join PESSOA b
+on b.CODIGOPESSOA = a.CODIGOPESSOA
+where CODIGOEMPRESA = :EMPRESA
+and DATALCTOFIS between :DataInicial and :DataFinal
+group by b.INSCRFEDERAL, a.NUMERONF, a.ESPECIENF
+having count(*) > 1
+order by b.INSCRFEDERAL, a.NUMERONF
+

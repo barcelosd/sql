@@ -1,0 +1,11 @@
+update LCTOFISSAICFOP set CODIGOCFOP = 9201004 where codigoempresa = 98 and datalctofis between '01.11.2015' and '30.11.2015'
+and CODIGOCFOP = 9201002 and CHAVELCTOFISSAI in (select CHAVELCTOFISSAI from LCTOFISSAIPRODUTO where codigoempresa = 98 and 
+datalctofis between '01.11.2015' and '30.11.2015' and CODIGOCFOP = 9201002 and CODIGOPRODUTO in (12,13));
+
+update LCTOFISSAICFOP set CODIGOCFOP = 9202004 where codigoempresa = 98 and datalctofis between '01.11.2015' and '30.11.2015'
+and CODIGOCFOP = 9202002 and CHAVELCTOFISSAI in (select CHAVELCTOFISSAI from LCTOFISSAIPRODUTO where codigoempresa = 98 and 
+datalctofis between '01.11.2015' and '30.11.2015' and CODIGOCFOP = 9202002 and CODIGOPRODUTO in (12,13));
+
+update LCTOFISSAICFOP set CODIGOCFOP = 9203004 where codigoempresa = 98 and datalctofis between '01.11.2015' and '30.11.2015'
+and CODIGOCFOP = 9203002 and CHAVELCTOFISSAI in (select CHAVELCTOFISSAI from LCTOFISSAIPRODUTO where codigoempresa = 98 and 
+datalctofis between '01.11.2015' and '30.11.2015' and CODIGOCFOP = 9203002 and CODIGOPRODUTO in (12,13));

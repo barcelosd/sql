@@ -1,0 +1,43 @@
+select e.CODIGOESOCIALTRANSACAO,
+case 
+when e.CODIGOESOCIALTRANSACAOSUB <> null
+then e.CODIGOESOCIALTRANSACAO
+else 'original'
+end as substituta,
+e.CODIGOESOCIALTRANSACAOSUB as TRANSACAO_SUB, 
+e.EVENTO,
+e.DATAENVIO, 
+e.RECIBO,
+e.STATUS as Cod,
+case 
+when e.STATUS = 0 then 'Agendada'
+when e.STATUS = 1 then 'Sob-Demanda'
+when e.STATUS = 2 then 'Reagendada'
+when e.STATUS = 3 then 'Rejeitada'
+when e.STATUS = 4 then 'Validada'
+when e.STATUS = 5 then 'Substituida'
+when e.STATUS = 6 then 'Pendente de Cadastros'
+when e.STATUS = 7 then 'Em Lote'
+when e.STATUS = 8 then 'Processado'
+when e.STATUS = 9 then 'Excluida'
+when e.STATUS = 10 then 'Rejeitada por Duplicidade'
+when e.STATUS = 11 then 'Rejeitada com Intervenção'
+when e.STATUS = 12 then 'Agendadas - Falha Comunicação'
+when e.STATUS = 13 then 'Excluída Não Processada'
+when e.STATUS = 14 then 'Erro Desconhecido Servidor'
+when e.STATUS = 15 then 'Processado com Advertência'
+when e.STATUS = 16 then 'Não Processada Doméstico'
+when e.STATUS = 17 then 'Falha Comunicação Consulta'
+when e.STATUS = 18 then 'Rejeitada Consulta'
+when e.STATUS = 99 then 'Não Informado'
+end as STATUS,
+e.DATAINICIALENVIO,
+e.DATAINICIOVALIDADE
+from ESOCIALTRANSACAO e 
+left join esocialxml x on
+x.CODIGOEMPRESA = e.CODIGOEMPRESA and x.CODIGOESOCIALTRANSACAO =
+e.CODIGOESOCIALTRANSACAO
+where  
+e.CODIGOEMPRESA = :CODIGOEMPRESA 
+and ESCRITURACAO = 2
+and x.XML like '%AAAA-MM%'

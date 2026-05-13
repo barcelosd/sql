@@ -1,0 +1,20 @@
+SET TERM ^ ;
+
+-- Criar a exceção se ainda não existir
+CREATE EXCEPTION EXC_BLQ_INSCRFED 'O campo Inscrição Federal não pode ser alterado!'^
+
+-- Criar a trigger com o nome encurtado
+CREATE TRIGGER TRG_BLQ_EDIT_INSCRFEDERAL
+FOR PESSOA
+BEFORE UPDATE
+AS
+BEGIN
+  -- Verifica se o campo "inscrfederal" está sendo alterado
+  IF (NEW.INSCRFEDERAL <> OLD.INSCRFEDERAL) THEN
+  BEGIN
+    -- Bloqueia a atualização do campo lançando uma exceção
+    EXCEPTION EXC_BLQ_INSCRFED;
+  END
+END^
+
+SET TERM ; ^

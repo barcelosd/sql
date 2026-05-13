@@ -1,0 +1,15 @@
+select 
+left (CLASSIFCONTA,40),
+left(CONTACTB, 20),
+left(DESCRCONTA,40),
+case when left(TIPOCONTA,1) = 1 then 'S' when left(TIPOCONTA,1) = 2 then 'A' end as TIPO,
+case when left(NATURSALDO,1) = '1' then 'D' when NATURSALDO = '-1' then 'C' end as SALDO,
+'C' as CONT_OU_GER,
+'N' as DIST_GER,
+'     ' as OPCIONAL,
+case when substring(CLASSIFCONTA FROM 1 FOR 1) = 1 THEN '1  ' 
+when substring(CLASSIFCONTA FROM 1 FOR 1) = 2 THEN '2  ' 
+when substring(CLASSIFCONTA FROM 1 FOR 1) in (3,4,5) THEN '3  '
+when substring(CLASSIFCONTA FROM 1 FOR 1) in (6,7) THEN '9  ' END as NS,
+'              0.00' as SALDANT
+from PLANOESPEC where codigoempresa = 1080
